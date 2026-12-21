@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Fixes
+
+- Keep a model's default value when the constructor receives `null` for a field that is not nullable.
+- Match attachment ID patterns in UTF-8 mode.
+- Accept `smx_int_` integration keys. They need `qubrics/core` 3.1.0 or newer.
+
+## 3.0.0 (2026-11-06)
+
 ### Qubrics rename
 
 - Emit both upload-token header names when either token form is supplied.
