@@ -37,7 +37,7 @@ $expect(
     $configuration->getHostSettings()[0]['url'] === 'https://smtp.qubrics.com/api/v1',
     'Server settings use the Qubrics host'
 );
-$expect($configuration->getUserAgent() === 'OpenAPI-Generator/3.0.0/PHP', 'User agent identifies version 3.0.0');
+$expect($configuration->getUserAgent() === 'OpenAPI-Generator/3.0.1/PHP', 'User agent identifies version 3.0.1');
 $expect(InstalledVersions::getRootPackage()['name'] === 'qubrics/sending', 'Composer exposes qubrics/sending');
 $expect(InstalledVersions::isInstalled('qubrics/core'), 'Composer installs Qubrics core');
 
@@ -52,7 +52,7 @@ $expect(
     'Existing mailbox credentials authenticate'
 );
 $expect(
-    $request->getHeaderLine('User-Agent') === 'OpenAPI-Generator/3.0.0/PHP',
+    $request->getHeaderLine('User-Agent') === 'OpenAPI-Generator/3.0.1/PHP',
     'Generated requests carry the package version'
 );
 $override = ClientFactory::createMetaApi('smx_mbx_fixture', 'https://custom.fixture.test/api/v1');
