@@ -70,7 +70,7 @@ Nonempty Qubrics values take precedence over `SENDMUX_API_KEY` and
 ## Features
 
 - Validates `smx_mbx_` keys, `smx_int_` keys or owner-approved Sending-resource `smx_agent_` tokens before configuring the client.
-- Uses `https://smtp.qubrics.com/api/v1` by default.
+- Uses `https://api.qubrics.com/v1` by default. `https://smtp.qubrics.com/api/v1` still works as an explicit base URL, and delegated upload completions go there by default.
 - Adds retry and rate-limit backoff behaviour through `qubrics/core`.
 - Maps generated API responses into the shared Qubrics envelope and error model.
 - Includes generated models for single-send and batch-send requests and responses.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.0 (2026-12-23)
+
+### Features
+
+- Send requests to `https://api.qubrics.com/v1` by default. `https://smtp.qubrics.com/api/v1` still works as an explicit base URL.
+- Keep sending delegated upload completions to `https://smtp.qubrics.com/api/v1` on the default base URL. If you restrict outbound traffic by host, allow both hosts.
+
 ## 3.0.1 (2026-12-21)
 
 ### Fixes

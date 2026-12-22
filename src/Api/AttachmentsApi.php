@@ -641,6 +641,10 @@ class AttachmentsApi
         }
 
         $operationHost = $this->config->getHost();
+        // api.qubrics.com does not serve upload completions; the send host does.
+        if (rtrim($operationHost, '/') === 'https://api.qubrics.com/v1') {
+            $operationHost = 'https://smtp.qubrics.com/api/v1';
+        }
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'PUT',
