@@ -697,7 +697,7 @@ class MetaApi
 
 
 
-        $resourcePath = '/openapi.json';
+        $resourcePath = '/emails/openapi.json';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];

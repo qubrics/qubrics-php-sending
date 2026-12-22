@@ -32,19 +32,19 @@ $expect = static function (bool $condition, string $message): void {
 };
 
 $configuration = new Configuration();
-$expect($configuration->getHost() === 'https://smtp.qubrics.com/api/v1', 'Sending defaults to the Qubrics host');
+$expect($configuration->getHost() === 'https://api.qubrics.com/v1', 'Sending defaults to the Qubrics host');
 $expect(
-    $configuration->getHostSettings()[0]['url'] === 'https://smtp.qubrics.com/api/v1',
+    $configuration->getHostSettings()[0]['url'] === 'https://api.qubrics.com/v1',
     'Server settings use the Qubrics host'
 );
-$expect($configuration->getUserAgent() === 'OpenAPI-Generator/3.0.1/PHP', 'User agent identifies version 3.0.1');
+$expect($configuration->getUserAgent() === 'OpenAPI-Generator/3.1.0/PHP', 'User agent identifies version 3.1.0');
 $expect(InstalledVersions::getRootPackage()['name'] === 'qubrics/sending', 'Composer exposes qubrics/sending');
 $expect(InstalledVersions::isInstalled('qubrics/core'), 'Composer installs Qubrics core');
 
 $api = ClientFactory::createMetaApi('smx_mbx_fixture');
 $request = $api->sendingGetConnectionRequest();
 $expect(
-    (string) $request->getUri() === 'https://smtp.qubrics.com/api/v1/me',
+    (string) $request->getUri() === 'https://api.qubrics.com/v1/me',
     'Connection request uses the Qubrics URL'
 );
 $expect(
@@ -52,7 +52,7 @@ $expect(
     'Existing mailbox credentials authenticate'
 );
 $expect(
-    $request->getHeaderLine('User-Agent') === 'OpenAPI-Generator/3.0.1/PHP',
+    $request->getHeaderLine('User-Agent') === 'OpenAPI-Generator/3.1.0/PHP',
     'Generated requests carry the package version'
 );
 $override = ClientFactory::createMetaApi('smx_mbx_fixture', 'https://custom.fixture.test/api/v1');
@@ -74,10 +74,26 @@ $expect(
     $upload->getHeaderLine('X-Sendmux-Upload-Token') === 'upload.fixture',
     'Existing upload token header and named argument remain supported'
 );
+$expect(
+    (string) $upload->getUri()
+        === 'https://smtp.qubrics.com/api/v1/emails/attachment-uploads/upl_abcdefghijklmnopqrstuvwx',
+    'Delegated uploads go to the send host by default'
+);
+$customUpload = ClientFactory::createAttachmentsApi('smx_mbx_fixture', 'https://custom.fixture.test/api/v1')
+    ->sendingCompleteAttachmentUploadRequest(
+        x_sendmux_upload_token: 'upload.fixture',
+        content_length: 4,
+        upload_id: 'upl_abcdefghijklmnopqrstuvwx',
+        body: $body
+    );
+$expect(
+    $customUpload->getUri()->getHost() === 'custom.fixture.test',
+    'Delegated uploads keep an explicit host'
+);
 
 $oauth = ClientFactory::createMetaApiWithAccessToken('oauth.fixture');
 $expect(
-    $oauth->getConfig()->getHost() === 'https://smtp.qubrics.com/api/v1',
+    $oauth->getConfig()->getHost() === 'https://api.qubrics.com/v1',
     'OAuth factories use the Qubrics default'
 );
 $oauthOverride = ClientFactory::createMetaApiWithAccessToken('oauth.fixture', 'https://custom.fixture.test/api/v1');
